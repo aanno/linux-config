@@ -22,11 +22,13 @@ RUN set -ex; \
 RUN set -ex; \
   cd /src; \
   if [ -d gmrender-resurrect/.git ]; then \
-    cd gmrender-resurrect; git reset --hard; git pull; cd ..; \
+    cd gmrender-resurrect; git reset --hard; git pull; \
+    git checkout aanno/representation; \
+    cd ..; \
   else \
     rm -rf gmrender-resurrect || true; \
-    # git clone --depth 10 -b aanno/issue-296 https://github.com/aanno/gmrender-resurrect.git; \
-    git clone --depth 10 https://github.com/hzeller/gmrender-resurrect.git; \
+    git clone --depth 10 -b aanno/representation https://github.com/aanno/gmrender-resurrect.git; \
+    # git clone --depth 10 https://github.com/hzeller/gmrender-resurrect.git; \
   fi; \
   cd gmrender-resurrect; \
   ./autogen.sh; \
