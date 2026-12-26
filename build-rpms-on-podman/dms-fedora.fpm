@@ -1,0 +1,18 @@
+--verbose
+-s tar
+-t rpm
+--name dms
+--license  BSD-3-clause
+--version 1.9.1
+--architecture x86_64
+--description "DLNA Digital Media Server that includes basic video transcoding - aanno/snapcast-on-representation"
+--url "https://github.com/sentriz/gonic"
+--rpm-autoprov
+--rpm-autoreq
+--rpm-autoreqprov
+--maintainer "private package for aanno@users.noreply.github.com made with fpm v1.18.0"
+--depends pipewire-libs
+--depends ffmpeg
+--depends ffmpegthumbnailer
+
+dms.tar.gz

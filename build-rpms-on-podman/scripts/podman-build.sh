@@ -1,6 +1,6 @@
 #!/bin/bash -x
 
-export APP=gmrender
+export APP=dms
 export DIST=fedora45
 export IMAGE=localhost/${APP}:${DIST}
 

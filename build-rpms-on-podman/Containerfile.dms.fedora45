@@ -1,0 +1,38 @@
+from docker.io/library/fedora:45
+
+RUN set -ex; \
+  echo "fastestmirror=1" >>/etc/dnf/dnf.conf; \
+  dnf -y install \
+  https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm; \
+  dnf -y install \
+  https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm; \
+  dnf -y install wireplumber-devel pipewire-devel git taglib-devel sqlite-devel \
+  ffmpeg-devel mpv-devel vlc-devel golang \
+  desktop-file-utils tree which rubygems; \
+  gem install fpm; \
+  mkdir -p /src || true; \
+  cd /src;
+
+RUN set -ex; \
+  cd /src; \
+  if [ -d dms/.git ]; then \
+    cd dms; git reset --hard; git pull; \
+    git checkout aanno/snapcast-on-representation; \
+    cd ..; \
+  else \
+    rm -rf dms || true; \
+    git clone --depth 10 -b aanno/snapcast-on-representation https://github.com/aanno/dms; \
+    # git clone --depth 10 https://github.com/anacrolix/dms; \
+  fi; \
+  cd dms; \
+  go get -u; \
+  go get -u ./...; \
+  go mod tidy; \
+  go clean -r -x -cache; \
+  go build --buildmode=pie --linkshared .; \
+  rm -rf usr || true; \
+  mkdir -p usr/bin; \
+  cp dms usr/bin; \
+  tar cvfz dms.tar.gz usr; \
+  mv dms.tar.gz /src;
+
