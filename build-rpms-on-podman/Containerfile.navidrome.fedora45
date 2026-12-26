@@ -16,7 +16,7 @@ RUN set -ex; \
 COPY navidrome.diff /
 
 RUN set -ex; \
-  export BRANCH=v0.64.2; \
+  export BRANCH=v0.66.0; \
   cd /src; \
   if [ -d navidrome/.git ]; then \
     cd navidrome; git reset --hard; git fetch; git checkout $BRANCH; cd ..; \

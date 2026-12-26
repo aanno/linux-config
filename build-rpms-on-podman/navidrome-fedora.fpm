@@ -3,7 +3,7 @@
 -t rpm
 --name navidrome
 --license GPL-3.0
---version 0.64.2
+--version 0.66.0
 --architecture x86_64
 --description "Navidrome is an open source web-based music collection server and streamer, subsonic server API implementation"
 --url "https://github.com/navidrome/navidrome"
