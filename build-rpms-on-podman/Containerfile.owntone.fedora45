@@ -42,7 +42,7 @@ RUN set -ex; \
   autoreconf -i -f; \
   ./configure --prefix=/opt/owntone --sysconfdir=/etc --localstatedir=/var \
     --enable-chromecast --enable-spotify --with-libwebsockets  --with-pulseaudio \
-    --enable-year2038; \
+    --enable-year2038 --with-avahi; \
   make; \
   make install; \
   cd /; \
