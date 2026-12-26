@@ -1,0 +1,43 @@
+--verbose
+-s tar
+-t rpm
+--name mpd
+--license GPL-2.0
+--version 0.25.2
+--architecture x86_64
+--description "Music Player Daemon (MPD) is a flexible, powerful, server-side application for playing music - aanno/snapcast-daemon"
+--url "https://github.com/MusicPlayerDaemon/MPD"
+--rpm-autoprov
+--rpm-autoreq
+--rpm-autoreqprov
+--maintainer "private package for aanno@users.noreply.github.com made with fpm v1.18.0"
+--depends pipewire
+--depends wireplumber
+--depends flac
+--depends mpg123
+--depends opus
+--depends libogg
+--depends libavformat-free
+--depends libavcodec-free
+--depends libavutil-free
+--depends libavfilter-free
+--depends libshout
+--depends libid3tag
+--depends libcurl
+--depends libsq3
+--depends zlib
+--depends liburing
+--depends libicu
+--depends pcre2
+--depends soxr
+--depends avahi
+--depends dbus
+--depends systemd
+--depends pipewire
+--depends pulseaudio-libs
+--depends libchromaprint
+--depends bzip2
+--depends zziplib
+--depends libsndfile
+
+mpd.tar.gz

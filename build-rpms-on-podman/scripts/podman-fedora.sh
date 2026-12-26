@@ -22,6 +22,6 @@ podman run --rm -it \
   -v $CWD/.rustup:/root/.rustup:z \
   -v $MYCWD/src:/src:z \
   -v $GOPATH:/root/go:z \
-  docker.io/library/fedora:44 bash;
+  docker.io/library/fedora:45 bash;
 
 popd

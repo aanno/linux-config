@@ -1,0 +1,38 @@
+from docker.io/library/fedora:45
+
+RUN set -ex; \
+  echo "fastestmirror=1" >>/etc/dnf/dnf.conf; \
+  dnf -y install \
+  https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm; \
+  dnf -y install \
+  https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm; \
+  dnf -y install tree git meson make g++ pkgconf \
+  fmt-devel flac-devel mpg123-devel opus-devel libogg-devel \
+  libavformat-free-devel libavcodec-free-devel libavutil-free-devel \
+  libid3tag-devel libcurl-devel libsq3-devel zlib-devel liburing-devel \
+  libicu-devel pcre2-devel soxr-devel avahi-devel \
+  dbus-devel systemd-devel pipewire-devel pulseaudio-libs-devel \
+  libchromaprint-devel bzip2-devel zziplib-devel libsndfile-devel \
+  libavfilter-free-devel libshout-devel \
+  clang++ rubygems; \
+  gem install fpm; \
+  mkdir -p /src || true; \
+  cd /src;
+
+RUN set -ex; \
+  cd /src; \
+  if [ -d MPD/.git ]; then \
+    cd MPD; git reset --hard; git pull; cd ..; \
+  else \
+    rm -rf MPD || true; \
+    git clone --depth 10 -b aanno/snapcast-daemon https://github.com/aanno/MPD; \
+    # git clone --depth 10 https://github.com/MusicPlayerDaemon/MPD; \
+  fi; \
+  cd MPD; \
+  meson setup --reconfigure builddir --prefix=/usr; \
+  meson compile -C builddir; \
+  mkdir -p builddir/usr/share; \
+  meson install -C builddir --destdir=.; \
+  cd builddir/usr/share; rm -rf mpd || true; mkdir mpd; mv ../include ../lib ../lib64 mpd; mv doc icons mpd; cd ../../..; \
+  tar cvfz mpd.tar.gz -C builddir usr; \
+  mv mpd.tar.gz /src;
