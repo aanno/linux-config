@@ -17,11 +17,11 @@ RUN set -ex; \
   cd /src; \
   if [ -d dms/.git ]; then \
     cd dms; git reset --hard; git pull; \
-    git checkout aanno/representation; \
+    git checkout aanno/snapcast-and-fixes; \
     cd ..; \
   else \
     rm -rf dms || true; \
-    git clone --depth 10 -b aanno/representation https://github.com/aanno/dms; \
+    git clone --depth 10 -b aanno/snapcast-and-fixes https://github.com/aanno/dms; \
     # git clone --depth 10 https://github.com/anacrolix/dms; \
   fi; \
   cd dms; \

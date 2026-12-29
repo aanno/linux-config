@@ -23,11 +23,11 @@ RUN set -ex; \
   cd /src; \
   if [ -d gmrender-resurrect/.git ]; then \
     cd gmrender-resurrect; git reset --hard; git pull; \
-    git checkout aanno/representation; \
+    git checkout aanno/snapcast-on-representation; \
     cd ..; \
   else \
     rm -rf gmrender-resurrect || true; \
-    git clone --depth 10 -b aanno/representation https://github.com/aanno/gmrender-resurrect.git; \
+    git clone --depth 10 -b aanno/snapcast-on-representation https://github.com/aanno/gmrender-resurrect.git; \
     # git clone --depth 10 https://github.com/hzeller/gmrender-resurrect.git; \
   fi; \
   cd gmrender-resurrect; \
