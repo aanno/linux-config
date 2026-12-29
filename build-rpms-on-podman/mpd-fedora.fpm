@@ -3,6 +3,7 @@
 -t rpm
 --name mpd
 --license GPL-2.0
+--epoch 1
 --version 0.25.4
 --architecture x86_64
 --description "Music Player Daemon (MPD) is a flexible, powerful, server-side application for playing music - aanno/snapcast-daemon"
